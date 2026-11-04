@@ -1,3 +1,7 @@
+local aorus = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO32U2P"
+local left_monitor = "desc:Dell Inc. DELL S2725DC 9BVTJK4"
+local right_monitor = "desc:Dell Inc. DELL S2725DC 9C3VJK4"
+
 hl.monitor({
 	output = "eDP-1",
 	mode = "1920x1200",
@@ -6,21 +10,21 @@ hl.monitor({
 })
 
 hl.monitor({
-	output = "desc:Dell Inc. DELL S2722DC 7C9MHD3",
+	output = left_monitor,
 	mode = "2560x1440",
 	position = "-1600x-1440",
 	scale = 1,
 })
 
 hl.monitor({
-	output = "desc:Dell Inc. DELL S2725DC 2XNKPC4",
+	output = right_monitor,
 	mode = "2560x1440",
 	position = "960x-1440",
 	scale = 1,
 })
 
 hl.monitor({
-	output = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO32U2P",
+	output = aorus,
 	mode = "3840x2160",
 	position = "-320x-1440",
 	scale = 1.5,
@@ -42,14 +46,12 @@ local function bind_workspaces(first, last, monitor)
 	end
 end
 
-local aorus = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO32U2P"
-
 local function bind_external_workspaces()
 	if hl.get_monitor(aorus) then
 		bind_workspaces(11, 15, aorus)
 	else
-		bind_workspaces(11, 12, "desc:Dell Inc. DELL S2722DC 7C9MHD3")
-		bind_workspaces(13, 15, "desc:Dell Inc. DELL S2725DC 2XNKPC4")
+		bind_workspaces(11, 12, left_monitor)
+		bind_workspaces(13, 15, right_monitor)
 	end
 end
 
