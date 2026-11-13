@@ -7,9 +7,7 @@
       ...
     }:
     {
-      imports = [
-        inputs.home-manager.nixosModules.home-manager
-      ];
+      imports = [ inputs.home-manager.nixosModules.home-manager ];
       options.my.username = lib.mkOption {
         type = lib.types.str;
         default = "mrphil2105";

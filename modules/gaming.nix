@@ -4,9 +4,7 @@
       steam = {
         enable = true;
         protontricks.enable = true;
-        extraPackages = with pkgs; [
-          hidapi
-        ];
+        extraPackages = [ pkgs.hidapi ];
         extraCompatPackages = [
           pkgs.proton-ge-bin
           pkgs.nur.repos.vladexa.proton-cachyos

@@ -5,9 +5,7 @@
       style = ./waybar.css;
       settings.main = {
         layer = "top";
-        modules-center = [
-          "hyprland/workspaces"
-        ];
+        modules-center = [ "hyprland/workspaces" ];
         clock.tooltip-format = "{:%d-%m-%Y}";
         cpu = {
           format = "  {usage}%";

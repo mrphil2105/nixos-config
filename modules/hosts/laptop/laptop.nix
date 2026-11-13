@@ -1,8 +1,6 @@
 { inputs, self, ... }: {
   flake.nixosConfigurations.mrphil2105-NixLaptop = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
-      self.modules.nixos.laptop
-    ];
+    modules = [ self.modules.nixos.laptop ];
   };
   flake.modules.nixos.laptop = { ... }: {
     imports = [
@@ -19,9 +17,7 @@
     };
     system.stateVersion = "25.11";
     home-manager.users.mrphil2105 = {
-      imports = [
-        self.modules.homeManager.laptop
-      ];
+      imports = [ self.modules.homeManager.laptop ];
       home.stateVersion = "25.11";
     };
   };

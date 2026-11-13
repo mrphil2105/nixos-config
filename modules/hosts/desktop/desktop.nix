@@ -1,8 +1,6 @@
 { inputs, self, ... }: {
   flake.nixosConfigurations.mrphil2105-NixDesktop = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
-      self.modules.nixos.desktop
-    ];
+    modules = [ self.modules.nixos.desktop ];
   };
   flake.modules.nixos.desktop =
     {
@@ -47,9 +45,7 @@
       users.users.${config.my.username}.extraGroups = [ "i2c" ];
       system.stateVersion = "25.05";
       home-manager.users.mrphil2105 = {
-        imports = [
-          self.modules.homeManager.desktop
-        ];
+        imports = [ self.modules.homeManager.desktop ];
         home.stateVersion = "25.05";
       };
     };
