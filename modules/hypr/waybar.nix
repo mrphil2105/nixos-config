@@ -5,28 +5,12 @@
       style = ./waybar.css;
       settings.main = {
         layer = "top";
-        modules-left = [
-          "tray"
-          "clock"
-          "cpu"
-          "memory"
-          "temperature"
-          "hyprland/language"
-        ];
         modules-center = [
           "hyprland/workspaces"
         ];
-        modules-right = [
-          "pulseaudio"
-          "network"
-          "power-profiles-daemon"
-          "battery"
-          "backlight"
-          "custom/notification"
-        ];
         clock.tooltip-format = "{:%d-%m-%Y}";
         cpu = {
-          format = "  {}%";
+          format = "  {usage}%";
           interval = 5;
         };
         memory = {
@@ -107,11 +91,11 @@
           interval = 30;
         };
         backlight = {
-          format = "{icon} {percent}%";
+          format = "{icon}  {percent}%";
           format-icons = [
-            "󰃜"
-            "󰃛"
-            "󰃚"
+            "󰃞"
+            "󰃝"
+            "󰃠"
           ];
           tooltip = false;
         };

@@ -23,6 +23,7 @@
 #power-profiles-daemon,
 #battery,
 #backlight,
+#custom-brightness,
 #custom-notification {
     /* margin: 4px 0; */
     margin: 4px 0 0 0;
@@ -46,6 +47,7 @@
 #power-profiles-daemon,
 #battery,
 #backlight,
+#custom-brightness,
 #custom-notification {
     margin-right: 4px;
 }

@@ -31,9 +31,29 @@
       personalApps
     ];
     wayland.windowManager.hyprland.extraLuaFiles."10-host" = ./hyprland.lua;
-    programs.zsh.shellAliases = {
-      startvpn = "sudo systemctl start openvpn-router.service";
-      stopvpn = "sudo systemctl stop openvpn-router.service";
+    programs = {
+      waybar.settings.main = {
+        modules-left = [
+          "tray"
+          "clock"
+          "cpu"
+          "memory"
+          "temperature"
+          "hyprland/language"
+        ];
+        modules-right = [
+          "pulseaudio"
+          "network"
+          "power-profiles-daemon"
+          "battery"
+          "backlight"
+          "custom/notification"
+        ];
+      };
+      zsh.shellAliases = {
+        startvpn = "sudo systemctl start openvpn-router.service";
+        stopvpn = "sudo systemctl stop openvpn-router.service";
+      };
     };
   };
 }
