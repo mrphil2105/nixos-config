@@ -27,7 +27,7 @@ local function set_hdr(enabled)
 		scale = 1.5,
 		bitdepth = 10,
 		cm = enabled and "hdr" or "srgb",
-		sdrbrightness = 1.3,
+		sdrbrightness = 1.4,
 	})
 end
 
