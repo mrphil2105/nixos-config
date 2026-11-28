@@ -10,7 +10,10 @@
           pkgs.nur.repos.vladexa.proton-cachyos
         ];
       };
-      gamescope.enable = true;
+      gamescope = {
+        enable = true;
+        enableWsi = true;
+      };
       gamemode.enable = true;
     };
     environment.systemPackages = with pkgs; [
