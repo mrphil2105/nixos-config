@@ -118,8 +118,8 @@ hl.bind(main_mod .. " + CONTROL + L", hl.dsp.window.resize({ x = 50, y = 0, rela
 hl.bind(main_mod .. " + CONTROL + K", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
 hl.bind(main_mod .. " + CONTROL + J", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
 
-hl.bind(main_mod .. " + mouse:272", hl.dsp.window.resize(), { mouse = true })
-hl.bind(main_mod .. " + mouse:273", hl.dsp.window.drag(), { mouse = true })
+hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(
 	"XF86AudioRaiseVolume",
