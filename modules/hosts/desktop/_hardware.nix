@@ -48,18 +48,15 @@
   };
   fileSystems."/mnt/games" = {
     device = "/dev/disk/by-label/Games";
-    fsType = "ntfs";
+    fsType = "ntfs-3g";
     options = [
       "uid=1000"
       "gid=100"
       "umask=0077"
-      "iocharset=utf8"
       "noatime"
-      "nocase"
       "windows_names"
       "discard"
       "nofail"
-      "errors=remount-ro"
     ];
   };
   swapDevices = [ ];
