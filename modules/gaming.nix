@@ -39,9 +39,11 @@
     programs.mangohud = {
       enable = true;
       settings = {
-        preset = "0,1,-1,4";
+        preset = "1,-1,4";
         font_size = 18;
         hud_no_margin = true;
+        alpha = 0.6;
+        background_alpha = 0;
       };
     };
   };
