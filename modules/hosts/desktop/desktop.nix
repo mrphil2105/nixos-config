@@ -57,7 +57,7 @@
     ];
     programs.mullvad-vpn.enable = true;
     home.packages = with pkgs; [
-      nvtopPackages.nvidia
+      nvtop
       stremio-linux-shell
     ];
     wayland.windowManager.hyprland.extraLuaFiles."10-host" = ./hyprland.lua;
