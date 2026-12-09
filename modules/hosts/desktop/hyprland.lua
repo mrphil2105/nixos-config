@@ -52,17 +52,19 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("discord & steam -silent &")
 end)
 
-hl.window_rule({
-	name = "discord-workspace",
-	match = { class = "discord" },
-	workspace = 6,
-})
+local window_workspaces = {
+	discord = 6,
+	["brave-origin"] = 8,
+	steam = 9,
+}
 
-hl.window_rule({
-	name = "steam-workspace",
-	match = { class = "steam" },
-	workspace = 9,
-})
+for class, workspace in pairs(window_workspaces) do
+	hl.window_rule({
+		name = class .. "-workspace",
+		match = { class = class },
+		workspace = workspace,
+	})
+end
 
 hl.window_rule({
 	name = "mpv-content-type",
