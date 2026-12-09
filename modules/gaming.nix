@@ -28,6 +28,12 @@
       KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="001e", MODE="0666", GROUP="input", TAG+="uaccess"
       KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="001c", MODE="0666", GROUP="input", TAG+="uaccess"
     '';
+    programs.gamescope.package = pkgs.gamescope.overrideAttrs (old: {
+      # Fix blurry output
+      NIX_CFLAGS_COMPILE = [ "-fno-fast-math" ];
+      # Remove this patch for HDR ITM when gamescope issue #899 is fixed
+      patches = old.patches ++ [ ./gamescope.patch ];
+    });
   };
   flake.modules.homeManager.gaming = { pkgs, ... }: {
     home.packages = with pkgs; [
