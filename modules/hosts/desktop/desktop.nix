@@ -55,46 +55,48 @@
       personalApps
       gaming
     ];
-    programs.mullvad-vpn.enable = true;
     home.packages = with pkgs; [
       nvtop
       stremio-linux-shell
     ];
     wayland.windowManager.hyprland.extraLuaFiles."10-host" = ./hyprland.lua;
-    programs.waybar.settings.main = {
-      modules-left = [
-        "tray"
-        "clock"
-        "cpu"
-        "memory"
-        "temperature"
-        "hyprland/language"
-      ];
-      modules-right = [
-        "pulseaudio"
-        "network"
-        "power-profiles-daemon"
-        "custom/brightness"
-        "custom/notification"
-      ];
-      temperature = {
-        hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
-        input-filename = "temp1_input";
-      };
-      "custom/brightness" = {
-        format = "{icon}  {percentage}%";
-        format-icons = [
-          "󰃞"
-          "󰃝"
-          "󰃠"
+    programs = {
+      mullvad-vpn.enable = true;
+      waybar.settings.main = {
+        modules-left = [
+          "tray"
+          "clock"
+          "cpu"
+          "memory"
+          "temperature"
+          "hyprland/language"
         ];
-        exec = ''${pkgs.ddcutil}/bin/ddcutil getvcp 10 --terse | awk '{printf "{\"percentage\": %s}\n", $4}' '';
-        return-type = "json";
-        signal = 8;
-        on-scroll-up = "${pkgs.ddcutil}/bin/ddcutil setvcp 10 + 5 && pkill -RTMIN+8 waybar";
-        on-scroll-down = "${pkgs.ddcutil}/bin/ddcutil setvcp 10 - 5 && pkill -RTMIN+8 waybar";
-        tooltip = false;
-        interval = 60;
+        modules-right = [
+          "pulseaudio"
+          "network"
+          "power-profiles-daemon"
+          "custom/brightness"
+          "custom/notification"
+        ];
+        temperature = {
+          hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
+          input-filename = "temp1_input";
+        };
+        "custom/brightness" = {
+          format = "{icon}  {percentage}%";
+          format-icons = [
+            "󰃞"
+            "󰃝"
+            "󰃠"
+          ];
+          exec = ''${pkgs.ddcutil}/bin/ddcutil getvcp 10 --terse | awk '{printf "{\"percentage\": %s}\n", $4}' '';
+          return-type = "json";
+          signal = 8;
+          on-scroll-up = "${pkgs.ddcutil}/bin/ddcutil setvcp 10 + 5 && pkill -RTMIN+8 waybar";
+          on-scroll-down = "${pkgs.ddcutil}/bin/ddcutil setvcp 10 - 5 && pkill -RTMIN+8 waybar";
+          tooltip = false;
+          interval = 60;
+        };
       };
     };
   };
